@@ -462,7 +462,13 @@ def main() -> None:
     if pers.exists():       # the register of name forms (scripts/register.py)
         shutil.copyfile(pers, OUT / "register_personen.json")
     if reg.exists():        # the map's places (scripts/places.py); the viewer joins them to analysis.json by entry id
-        shutil.copyfile(reg, OUT / "map.json")
+        places = json.loads(reg.read_text(encoding="utf-8"))
+        books = json.loads((ROOT / "taxonomy" / "kirchenbuecher.json").read_text(encoding="utf-8"))["orte"]
+        for p in places["places"]:      # parishes whose church books are read and online
+            b = books.get(p["id"])
+            if b and (b["online"] or os.environ.get("KB_ALLE")):
+                p["books"] = {k: b[k] for k in ("titel", "jahre", "url")}
+        (OUT / "map.json").write_text(json.dumps(places, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     out = {"chunk": CHUNK, "analysis": (OUT / "analysis.json").exists(), "map": (OUT / "map.json").exists(), "pages": len(pages),
            "volumes": list(vols.values()), "units": index, "search": shards}
     (OUT / "index.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -14,7 +14,7 @@ Viewer: <https://dhbern.github.io/chorgericht-data/>
 - 30 Bände, 5827 Aufnahmen (meist Doppelseiten), davon 5781 mit Text; 401'368 gelesene Zeilen.
 - 20'929 Einträge, davon 20'871 mit Titel und Kurzregest (der Rest sind Titelblätter und sehr kurze Vermerke).
 - 186'142 ausgezeichnete Personen, Orte, Organisationen und Daten; 63 % davon fanden beide Modelle gleich.
-- 1461 Orte auf der Karte, mit 76 % der Ortsnennungen verknüpft.
+- 1462 Orte auf der Karte, mit 76 % der Ortsnennungen verknüpft.
 - 264 Einträge sind mit 178 Einträgen der [Turmbücher](https://dhbern.github.io/turmbuecher-data/) zum selben Fall verbunden
   (391 Paare, `entries/gleiche_faelle.csv`), maschinell vorgeschlagen und von Claude Opus 5.6 gelesen, ungeprüft. Die Liste
   kommt aus [vernetzte-vormoderne](https://github.com/thodel/vernetzte-vormoderne/blob/main/docs/dasselbe.md); ändern sich die Nummern der Einträge, bricht der
@@ -54,6 +54,9 @@ Viewer: <https://dhbern.github.io/chorgericht-data/>
   vorläufiger Entwurf, fachlich nicht abgenommen.
 - **Jahre** eines Bandes sind aus den gelesenen Datumszeilen erschlossen, nicht aus dem Archivkatalog.
 - **Einträge sind keine Fälle:** Eine Sache kann sich über mehrere Einträge ziehen.
+- **Gleichnamige Orte:** «Niederried» heissen vier Orte; welcher gemeint ist, steht Eintrag für Eintrag mit Beleg in `taxonomy/orte_eintrag.tsv`
+  (bis 1.1.2027 stand jedes bei Interlaken), offene Fälle bleiben ohne Ort. `taxonomy/kirchenbuecher.json` nennt die Orte, deren
+  Kirchenbücher gelesen sind; das Ortsregister verweist darauf (Abgleich: `vv/pfarreien.py` in vernetzte-vormoderne).
 - **Register:** Ein Eintrag ist eine Namensform, keine identifizierte Person; Verknüpfungen sind Vorschläge.
 - **Bilder** liefert `tei.dh.unibe.ch` (`ops/nginx-chorgericht-images.conf`).
 

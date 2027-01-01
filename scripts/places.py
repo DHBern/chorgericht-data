@@ -26,6 +26,9 @@ A name is linked only when the match is by the **whole name** and
    only from a short checked list, and none of the names in
    ``taxonomy/kein_ort.json`` (inns, buildings, regions, foreign towns).
 
+Names that several places near Bern bear («Niederried») are decided entry by entry
+in ``taxonomy/orte_eintrag.tsv``, with the evidence, and not by these rules.
+
 Everything else stays unlinked rather than guessed. A link is a machine's
 proposal on a name a machine read: the register says which rule made it.
 """
@@ -34,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import csv
 import html
 import json
 import re
@@ -59,6 +63,15 @@ NOT_A_PLACE = set(json.loads((ROOT / "taxonomy" / "kein_ort.json").read_text(enc
 NEAR = {"BE", "AG", "VD", "SO", "FR", "NE", "JU", "LU"}
 FAR = {"Altstetten", "Oberwinterthur", "Wülflingen", "Höngg", "Töss", "Mollis", "Brig", "Herblingen", "Kleinhüningen",
        "Immensee", "Marschlins", "Mörel", "Gampel", "Turtmann", "Bramois", "Esslingen"}
+
+
+# Names several places bear, decided entry by entry (eintrag, name, ort, stufe, beleg). A name listed here is never linked
+# by the general rule: where the file names no place («offen»), the entry stays off the map.
+BY_ENTRY: dict[tuple[str, str], dict] = {}
+with (ROOT / "taxonomy" / "orte_eintrag.tsv").open(encoding="utf-8") as _fh:
+    for _r in csv.DictReader(_fh, delimiter="\t", quoting=csv.QUOTE_NONE):
+        BY_ENTRY[_r["eintrag"], _r["name"]] = _r
+SINGLE = {name for _, name in BY_ENTRY}
 
 
 def norm(s: str) -> str:
@@ -190,6 +203,8 @@ def build(args) -> None:
     of_name: dict[str, str] = {}
     unlinked = collections.Counter()
     for name, count in sorted(n.items(), key=lambda x: (-x[1], x[0])):      # the most frequent form names the place
+        if name in SINGLE:
+            continue
         q = ALIAS.get(name, name)
         hit = decide(q, have[q]) if q in have else None
         if not hit:
@@ -204,13 +219,30 @@ def build(args) -> None:
         if name in ALIAS and norm(ALIAS[name]) != norm(name):
             p["alias"] = True
         of_name[name] = key
+    by_key = {f"{h['origin']}:{h['id'] or h['label']}": h for name in SINGLE for h in have.get(name, [])}
+    for (_, name), r in BY_ENTRY.items():
+        if not r["ort"]:
+            unlinked[name] += 1
+            continue
+        h = by_key[r["ort"]]
+        label = h["name"] if h["name"] != name or h["origin"] == "gg25" else f"{name}, Gemeinde {h['label'].rsplit(' - ', 1)[-1]}"
+        p = places.setdefault(r["ort"], {"id": r["ort"], "name": label, "canton": h["canton"], "lat": round(h["lat"], 5),
+                                         "lon": round(h["lon"], 5), "rule": "einzeln zugeordnet",
+                                         "source": "swisstopo " + h["origin"], "names": {}})
+        p["names"][name] = p["names"].get(name, 0) + 1
+    unused = {i for i, _ in BY_ENTRY} - {e["id"] for e in entries}
+    if unused:
+        raise SystemExit(f"taxonomy/orte_eintrag.tsv: entries gone or without a regest: {sorted(unused)}")
     order = sorted(places.values(), key=lambda p: -sum(p["names"].values()))
     index = {p["id"]: i for i, p in enumerate(order)}
     rows = []
     for e in entries:
-        named = {of_name[x.strip()] for x in e.get("orte") or [] if x.strip() in of_name}
-        origin = {of_name[p["herkunft"].strip()] for p in e.get("personen") or []
-                  if p.get("rolle") in ("klagend", "beklagt") and p.get("herkunft") and p["herkunft"].strip() in of_name}
+        def key_of(x: str) -> str | None:
+            x = x.strip()
+            return (BY_ENTRY.get((e["id"], x)) or {}).get("ort") if x in SINGLE else of_name.get(x)
+        named = {k for x in e.get("orte") or [] if (k := key_of(x))}
+        origin = {k for p in e.get("personen") or []
+                  if p.get("rolle") in ("klagend", "beklagt") and p.get("herkunft") and (k := key_of(p["herkunft"]))}
         if named or origin:
             rows.append([e["id"], sorted(index[k] for k in named), sorted(index[k] for k in origin)])
     REG.mkdir(exist_ok=True)

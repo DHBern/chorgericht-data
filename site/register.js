@@ -152,7 +152,8 @@ window.TBRegister = (() => {
           (!w || (x.p.name + " " + Object.keys(x.p.names).join(" ")).toLowerCase().includes(w))).sort((x, y) => x.p.name.localeCompare(y.p.name, "de")), (x) => x.years);
         document.getElementById("rg-body").innerHTML = list.map(({ p, named, origin, years }) => {
           const l = p.links || {};
-          const links = [l.hls && ext(HLS(l.hls), "HLS"), l.qid && ext(WD(l.qid), "Wikidata"), l.gnd && ext(GND(l.gnd), "GND"), l.geonames && ext(GEON(l.geonames), "GeoNames")].filter(Boolean).join(" · ");
+          const links = [l.hls && ext(HLS(l.hls), "HLS"), l.qid && ext(WD(l.qid), "Wikidata"), l.gnd && ext(GND(l.gnd), "GND"), l.geonames && ext(GEON(l.geonames), "GeoNames"),
+            p.books && `<b>${ext(esc(p.books.url), esc(p.books.titel))}</b> (${esc(p.books.jahre)})`].filter(Boolean).join(" · ");
           return `<tr><td><b>${esc(p.name)}</b>${p.canton ? ` (${esc(p.canton)})` : ""}</td><td class="small">${yrs(years)}</td><td class="n">${num(named)}</td><td class="n">${num(origin)}</td><td class="small">${links || `<span class="muted">${esc(t("reg.o.nolink"))}</span>`}</td>
             <td class="small">${esc(p.rule)}${p.alias ? " · " + esc(t("map.alias")) : ""}</td><td class="small muted">${esc(Object.keys(p.names).slice(0, 6).join(", "))}</td></tr>`;
         }).join("") || `<tr><td colspan="7" class="empty">${esc(t("list.none"))}</td></tr>`;
