@@ -22,6 +22,8 @@ Inputs
   readings/readers.json         who each reader is (label, kind, about, caveat; German,
                                 other languages as label_<lang> …)
   regests/drafts.jsonl          optional: machine-drafted heading and regest per unit
+  entries/gleiche_faelle.csv    optional: entries on the same case at the other court of Bern
+                                (from vernetzte-vormoderne, scripts/gleiche_faelle.py)
   entities/<reader>.jsonl       tags on a reading: {"key", "entities": [{start, end, type}]}
 
 Outputs (site/data/)
@@ -294,6 +296,16 @@ def outcomes() -> dict[str, dict]:
     return {e["id"]: {"s": e["sanktionen"], "a": e["kind"]} for e in described() if e.get("regest")}
 
 
+def other_court() -> dict[str, list[list[str]]]:
+    """entry -> [id, date, title, url] of the entries on the same case at the other court (entries/gleiche_faelle.csv)"""
+    path, out = ROOT / "entries" / "gleiche_faelle.csv", defaultdict(list)
+    for r in csv.DictReader(path.open(encoding="utf-8")) if path.exists() else []:
+        out[r["eintrag"]].append([r["gegenstueck"], r["datum"], r["titel"], r["url"]])
+    for got in out.values():
+        got.sort(key=lambda g: (g[1], g[0]))
+    return out
+
+
 def write_analysis() -> None:
     """site/data/analysis.json for charts, map and register: the vocabulary and, per described entry,
     [id, year, matters, outcomes, kind, volume, title, procedure, parties] with vocabulary and kinds as
@@ -341,6 +353,9 @@ def main() -> None:
     ids = [r["id"] for r in readers]
     drafts = load_drafts({r["id"] for r in letters})
     more = outcomes()
+    court = other_court()
+    if unknown := set(court) - {lt["id"] for lt in letters}:
+        sys.exit(f"entries/gleiche_faelle.csv names entries that do not exist (renumbered?): {sorted(unknown)[:5]}")
     seen = {k for lt in letters for k in lt["keys"]}
 
     if OUT.exists():
@@ -395,6 +410,8 @@ def main() -> None:
         full = {"id": lt["id"], "shelf": lt["shelf"], "nr": lt["nr"], "title": lt.get("title", ""), "pages": recs}
         if d:
             full["draft"] = d
+        if lt["id"] in court:
+            full["court"] = court[lt["id"]]
         chunk.append(full)
         row = {"id": lt["id"], "shelf": lt["shelf"], "nr": lt["nr"], "n": len(recs),
                "k": recs[0]["key"] if recs else ""}

@@ -541,3 +541,11 @@ details.regrow .rn { font-weight: 600; }
 .zbar { display: inline-block; width: calc(100% - 80px); height: 8px; border-radius: 4px; background: var(--chip); vertical-align: middle; overflow: hidden; }
 .zbar i { display: block; height: 100%; background: var(--c1); border-radius: 0 4px 4px 0; }
 .zval { display: inline-block; width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* the same case at the other court */
+.court { margin: 8px 0 12px; border-left: 3px solid var(--date); padding-left: 10px; font-size: .9rem; }
+.court h2 { margin: 0 0 4px; font-size: .9rem; font-weight: 600; }
+.court ul { margin: 0; padding-left: 1.1em; }
+.court li { margin: 4px 0; }
+.court summary { cursor: pointer; color: var(--muted); }
+.court p { margin: 6px 0; }

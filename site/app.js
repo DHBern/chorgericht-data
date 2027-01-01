@@ -477,6 +477,7 @@
           <h1>${esc((unit.draft && unit.draft.heading) || unit.title || titleOf(unit))}</h1>
           ${unit.draft && unit.draft.heading ? `<div class="muted small">${esc(titleOf(unit))} ${draftMark()}</div>` : ""}
           ${draftBlock(unit.draft, unit.id)}
+          ${courtBlock(unit.court)}
           ${unit.p ? "" : `<p class="small teilinks">TEI: <button type="button" class="linkish" id="tei-entry">${esc(t("tei.entry"))}</button> · <a href="data/tei/${encodeURIComponent(teiFile(unit.shelf))}" download>${esc(t("tei.volume", { vol: unit.shelf }))}</a> <span id="tei-msg" class="muted"></span></p>`}
           <div class="pages">${pages.length > 1 ? `<span class="lbl">${esc(t("unit.pages"))}</span>${pages.map(pgBtn).join("")}` : ""}
             ${state.cfg.images ? `<button type="button" class="linkish imgtoggle" id="imgtoggle" aria-pressed="${showImg}">${esc(t(showImg ? "img.hide" : "img.show"))}</button>` : ""}
@@ -577,6 +578,21 @@
       <p lang="de">${esc(d.regest)}</p>
       <p class="small muted">${esc(t("draft.note", { model: d.model || t("draft.amodel"), reader: readerLabel(d.reader) }))}</p>
     </details>`;
+  }
+
+  /* the entries on the same case at the other court (entries/gleiche_faelle.csv) */
+  const SHOWN = 5;
+  function courtBlock(list) {
+    if (!list || !list.length) return "";
+    const item = ([oid, when, title, url]) => {
+      const [, vol, nr] = oid.match(/^(.*)_e0*(\d+)$/);
+      return `<li><a href="${esc(url)}">${esc(t("court.nr", { vol: vol.replace(/_/g, " "), n: nr }))}</a>${when ? `, ${esc(when.length === 10 ? when.split("-").reverse().map(Number).join(".") : when)}` : ""}<br><span class="small" lang="de">${esc(title)}</span></li>`;
+    };
+    const rest = list.slice(SHOWN);
+    return `<section class="court"><h2>${esc(t("court.title"))}</h2>
+      <ul>${list.slice(0, SHOWN).map(item).join("")}</ul>
+      ${rest.length ? `<details><summary>${esc(t("court.more", { n: num(rest.length) }))}</summary><ul>${rest.map(item).join("")}</ul></details>` : ""}
+      <p class="small muted">${esc(t("court.note"))}</p></section>`;
   }
 
   function readerButtons(page, current) {
