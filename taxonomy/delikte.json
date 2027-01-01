@@ -1,0 +1,322 @@
+{
+ "_": "Kontrolliertes Vokabular für die automatische Erschliessung der Chorgerichtsmanuale: Gegenstände («delikte», nicht alle sind Vergehen), Verfahren und Ausgang. Vorläufig, von niemandem fachlich abgenommen; erweiterbar (Version erhöhen, neue Kategorie mit «seit»).",
+ "version": 1,
+ "gruppen": [
+  {
+   "id": "Eheschliessung",
+   "farbe": "#2a78d6"
+  },
+  {
+   "id": "Ehekrise",
+   "farbe": "#eb6834"
+  },
+  {
+   "id": "Sexualität und Kinder",
+   "farbe": "#1baf7a"
+  },
+  {
+   "id": "Lebenswandel und Glaube",
+   "farbe": "#eda100"
+  },
+  {
+   "id": "Amt und Verwaltung",
+   "farbe": "#e87ba4"
+  },
+  {
+   "id": "Sonstiges",
+   "farbe": "#898781"
+  }
+ ],
+ "delikte": [
+  {
+   "id": "eheversprechen",
+   "label": "Streitiges Eheversprechen",
+   "gruppe": "Eheschliessung",
+   "hinweis": "jemand spricht jemanden um die Ehe an, Eheansprache, gegebene oder geleugnete Ehe, Ehepfand"
+  },
+  {
+   "id": "eheeinsprache",
+   "label": "Einsprache gegen eine Ehe",
+   "gruppe": "Eheschliessung",
+   "hinweis": "Eltern, Verwandte, Vögte oder Gemeinden wehren sich gegen eine Heirat oder Verkündung"
+  },
+  {
+   "id": "ehehindernis",
+   "label": "Ehehindernis und Dispens",
+   "gruppe": "Eheschliessung",
+   "hinweis": "Verwandtschaft, Schwägerschaft, Alter, Konfession, Trauerzeit; Bitte um Erlaubnis"
+  },
+  {
+   "id": "heimliche_ehe",
+   "label": "Heimliche oder auswärtige Ehe",
+   "gruppe": "Eheschliessung",
+   "hinweis": "Winkelehe, Kirchgang ausser Landes oder ohne Verkündung"
+  },
+  {
+   "id": "wiederheirat",
+   "label": "Erlaubnis zur Wiederheirat",
+   "gruppe": "Eheschliessung",
+   "hinweis": "Verschollene oder verstorbene Gatten, sich anderswo verheiraten dürfen"
+  },
+  {
+   "id": "ehezwist",
+   "label": "Ehezwist",
+   "gruppe": "Ehekrise",
+   "hinweis": "Eheleute leben uneins, übel hausen, wieder zusammengewiesen"
+  },
+  {
+   "id": "misshandlung",
+   "label": "Misshandlung in der Ehe",
+   "gruppe": "Ehekrise",
+   "hinweis": "Schlagen, Drohen, Lebensgefahr unter Eheleuten"
+  },
+  {
+   "id": "verlassen",
+   "label": "Verlassen des Ehegatten",
+   "gruppe": "Ehekrise",
+   "hinweis": "böswilliges Weglaufen, Landesabwesenheit, Citation des Abwesenden"
+  },
+  {
+   "id": "scheidung",
+   "label": "Scheidung und Trennung",
+   "gruppe": "Ehekrise",
+   "hinweis": "Klage auf Scheidung, Trennung von Tisch und Bett, Abkommen danach"
+  },
+  {
+   "id": "unvermoegen",
+   "label": "Unvermögen zur Ehe",
+   "gruppe": "Ehekrise",
+   "hinweis": "Impotenz, verweigerte oder unmögliche eheliche Werke, Krankheit"
+  },
+  {
+   "id": "ehebruch",
+   "label": "Ehebruch",
+   "gruppe": "Sexualität und Kinder",
+   "hinweis": "Untreue Verheirateter"
+  },
+  {
+   "id": "unzucht",
+   "label": "Unzucht und vorehelicher Beischlaf",
+   "gruppe": "Sexualität und Kinder",
+   "hinweis": "Hurerei, zu früher Beischlaf, leichtfertiges Zusammenleben"
+  },
+  {
+   "id": "vaterschaft",
+   "label": "Vaterschaft und uneheliche Kinder",
+   "gruppe": "Sexualität und Kinder",
+   "hinweis": "wem ein Kind gehört, Kindszusprechung, Genisstverhör, Kindbettkosten, Unterhalt des Kindes"
+  },
+  {
+   "id": "notzucht",
+   "label": "Notzucht und Verführung",
+   "gruppe": "Sexualität und Kinder",
+   "hinweis": "Gewalt oder Zwang, Blumen, Blutschande mit Abhängigen"
+  },
+  {
+   "id": "blutschande",
+   "label": "Blutschande",
+   "gruppe": "Sexualität und Kinder",
+   "hinweis": "Beischlaf unter Verwandten oder Verschwägerten"
+  },
+  {
+   "id": "kuppelei",
+   "label": "Kuppelei",
+   "gruppe": "Sexualität und Kinder",
+   "hinweis": "Gelegenheit zur Unzucht geben, Herberge"
+  },
+  {
+   "id": "fluchen",
+   "label": "Fluchen und Gotteslästerung",
+   "gruppe": "Lebenswandel und Glaube",
+   "hinweis": "Schwören, Lästern"
+  },
+  {
+   "id": "sonntag",
+   "label": "Kirchenbesuch und Sonntag",
+   "gruppe": "Lebenswandel und Glaube",
+   "hinweis": "versäumte Predigt, Unterweisung oder Abendmahl, Sonntagsarbeit"
+  },
+  {
+   "id": "trinken_tanzen",
+   "label": "Trinken, Tanzen, Spielen",
+   "gruppe": "Lebenswandel und Glaube",
+   "hinweis": "Wirtshaus, Völlerei, Tanz, Karten, Kleiderpracht, nächtlicher Unfug"
+  },
+  {
+   "id": "streit",
+   "label": "Streit, Schelten, Verleumdung",
+   "gruppe": "Lebenswandel und Glaube",
+   "hinweis": "unter Nachbarn oder Verwandten, Ehrverletzung, falsche Anschuldigung"
+  },
+  {
+   "id": "eltern_kinder",
+   "label": "Eltern, Kinder, Gesinde",
+   "gruppe": "Lebenswandel und Glaube",
+   "hinweis": "Ungehorsam, Zucht, Vernachlässigung, Verdingung"
+  },
+  {
+   "id": "glaube",
+   "label": "Aberglaube und abweichender Glaube",
+   "gruppe": "Lebenswandel und Glaube",
+   "hinweis": "Zauberei, Segnen, Lachsnen, Täufer, Papsttum, Separatisten"
+  },
+  {
+   "id": "ungehorsam",
+   "label": "Ungehorsam gegen das Gericht",
+   "gruppe": "Amt und Verwaltung",
+   "hinweis": "Nichterscheinen, Missachtung von Urteilen, Lügen vor Gericht"
+  },
+  {
+   "id": "geistliche",
+   "label": "Pfarrer und Chorrichter",
+   "gruppe": "Amt und Verwaltung",
+   "hinweis": "Amtsführung, Wandel oder Klagen von Prädikanten, Chorrichtern und Schulmeistern"
+  },
+  {
+   "id": "schreiben_amt",
+   "label": "Weisung an Amtleute und Chorgerichte",
+   "gruppe": "Amt und Verwaltung",
+   "hinweis": "Antwort, Auftrag oder Auskunft ohne eigenen erkennbaren Streitgegenstand"
+  },
+  {
+   "id": "gerichtsverwaltung",
+   "label": "Gericht, Kosten, Ordnung",
+   "gruppe": "Amt und Verwaltung",
+   "hinweis": "Sitzung, Besatzung, Bussenrechnung, Gebühren, Satzungen"
+  },
+  {
+   "id": "sonstiges",
+   "label": "Sonstiges",
+   "gruppe": "Sonstiges",
+   "hinweis": "keine Kategorie passt"
+  },
+  {
+   "id": "unklar",
+   "label": "Gegenstand unklar",
+   "gruppe": "Sonstiges",
+   "hinweis": "der Text nennt keinen Gegenstand oder ist unverständlich"
+  }
+ ],
+ "verfahren": [
+  {
+   "id": "zitation",
+   "label": "Vorladung (Citation)"
+  },
+  {
+   "id": "verhoer",
+   "label": "Verhör oder Anhörung der Parteien"
+  },
+  {
+   "id": "kundschaft",
+   "label": "Zeugen (Kundschaft)"
+  },
+  {
+   "id": "eid",
+   "label": "Eid"
+  },
+  {
+   "id": "schreiben",
+   "label": "Schreiben an oder von Amtleuten"
+  },
+  {
+   "id": "urteil",
+   "label": "Urteil oder Entscheid"
+  },
+  {
+   "id": "vergleich",
+   "label": "Gütlicher Vergleich"
+  },
+  {
+   "id": "aufschub",
+   "label": "Aufschub"
+  },
+  {
+   "id": "weiterzug",
+   "label": "Weisung an oder Weiterzug vor den Rat"
+  }
+ ],
+ "sanktionen": [
+  {
+   "id": "ehe_bestaetigt",
+   "label": "Ehe bestätigt"
+  },
+  {
+   "id": "ehe_aufgehoben",
+   "label": "Eheversprechen aufgehoben, von der Ansprache ledig"
+  },
+  {
+   "id": "geschieden",
+   "label": "Geschieden"
+  },
+  {
+   "id": "getrennt",
+   "label": "Getrennt (zeitweise, von Tisch und Bett)"
+  },
+  {
+   "id": "zusammengewiesen",
+   "label": "Zusammengewiesen oder zum Frieden ermahnt"
+  },
+  {
+   "id": "wiederheirat_erlaubt",
+   "label": "Wiederheirat erlaubt"
+  },
+  {
+   "id": "heirat_verboten",
+   "label": "Heirat verboten oder aufgeschoben"
+  },
+  {
+   "id": "kind_vater",
+   "label": "Kind dem Vater zugesprochen"
+  },
+  {
+   "id": "kind_mutter",
+   "label": "Kind der Mutter zugesprochen"
+  },
+  {
+   "id": "unterhalt",
+   "label": "Unterhalt oder Entschädigung"
+  },
+  {
+   "id": "gefangenschaft",
+   "label": "Gefangenschaft"
+  },
+  {
+   "id": "geldbusse",
+   "label": "Geldbusse"
+  },
+  {
+   "id": "verweisung",
+   "label": "Landesverweisung oder Leistung"
+  },
+  {
+   "id": "ehrenstrafe",
+   "label": "Ehrenstrafe",
+   "hinweis": "Herdfall, Abbitte, Halseisen, Ehr- und Wehrlosigkeit"
+  },
+  {
+   "id": "schallenwerk",
+   "label": "Schallenwerk oder Zuchthaus"
+  },
+  {
+   "id": "verwarnung",
+   "label": "Verwarnung, Zuspruch"
+  },
+  {
+   "id": "kosten",
+   "label": "Kosten auferlegt oder verglichen"
+  },
+  {
+   "id": "freispruch",
+   "label": "Freigesprochen oder abgewiesen"
+  },
+  {
+   "id": "ueberwiesen",
+   "label": "An andere Instanz gewiesen",
+   "hinweis": "Rat, Amtmann, lokales Chorgericht"
+  },
+  {
+   "id": "unbekannt",
+   "label": "Kein Ausgang genannt"
+  }
+ ]
+}

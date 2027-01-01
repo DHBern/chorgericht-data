@@ -1,0 +1,8 @@
+_ingest/
+.venv
+.venv/
+__pycache__/
+site/data/
+register/orte_cache.jsonl
+.DS_Store
+.claude/

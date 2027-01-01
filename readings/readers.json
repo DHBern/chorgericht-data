@@ -1,0 +1,9 @@
+[
+ {
+  "id": "claude-opus-5-6",
+  "label": "Claude Opus 5.6",
+  "kind": "Maschinenlesung, geschlossenes Modell",
+  "about": "Claude Opus 5.6 hat jede Seite neu gelesen, ohne den vorhandenen Text aus Transkribus zu sehen: eine Übersicht der Aufnahme, vergrösserte Ausschnitte und die Nummern der Zeilen, die kraken im Bild erkannt hat. Jede Zeile der Lesung hängt deshalb an einer Stelle im Bild.",
+  "caveat": "Keine geprüfte Transkription. An 127 Seiten mit Ground Truth gemessen weicht die Lesung im Mittel um 8,5 % der Zeichen ab (zeilenweise, normalisiert); die Bände des 16. Jahrhunderts sind nicht gemessen. Claude Opus ist ein geschlossenes Modell von Anthropic (nicht offen, nicht von uns trainiert)."
+ }
+]
