@@ -15,8 +15,8 @@ Viewer: <https://dhbern.github.io/chorgericht-data/>
 - 20'929 Einträge, davon 20'871 mit Titel und Kurzregest (der Rest sind Titelblätter und sehr kurze Vermerke).
 - 186'142 ausgezeichnete Personen, Orte, Organisationen und Daten; 63 % davon fanden beide Modelle gleich.
 - 1461 Orte auf der Karte, mit 76 % der Ortsnennungen verknüpft.
-- 174 Einträge sind mit 134 Einträgen der [Turmbücher](https://dhbern.github.io/turmbuecher-data/) zum selben Fall verbunden
-  (244 Paare, `entries/gleiche_faelle.csv`), maschinell vorgeschlagen und von Claude Opus 5.6 gelesen, ungeprüft. Die Liste
+- 264 Einträge sind mit 178 Einträgen der [Turmbücher](https://dhbern.github.io/turmbuecher-data/) zum selben Fall verbunden
+  (391 Paare, `entries/gleiche_faelle.csv`), maschinell vorgeschlagen und von Claude Opus 5.6 gelesen, ungeprüft. Die Liste
   kommt aus [vernetzte-vormoderne](https://github.com/thodel/vernetzte-vormoderne/blob/main/docs/dasselbe.md); ändern sich die Nummern der Einträge, bricht der
   Bau ab: dann dort nachführen und `scripts/gleiche_faelle.py` laufen lassen.
 

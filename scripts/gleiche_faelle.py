@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/"
-COMMIT = "8d1125b"      # thodel/vernetzte-vormoderne
+COMMIT = "4e4e329"      # thodel/vernetzte-vormoderne
 
 
 def fetch(path: str) -> str:
